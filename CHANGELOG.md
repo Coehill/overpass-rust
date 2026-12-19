@@ -4,6 +4,14 @@ The changes in each release of overpass-rust, newest first. "Overpass API"
 here means the C++ server, version 0.7.62, whose answers overpass-rust
 reproduces.
 
+## Unreleased
+
+### Fixed
+
+- Ways lying on the edge of a bounding box are included by bbox queries and
+  keep their nodes in `out geom(s,w,n,e)`, as on Overpass API 0.7.62.4 and
+  later. The segment test allows for coordinate rounding.
+
 ## 0.3.6 (2026-12-10)
 
 - Databases imported with history answer date, diff, augmented diff, timeline, retro and changed queries. Docker uses `OVERPASS_HISTORY=yes` to import a history file. The same image also serves current-data databases.
