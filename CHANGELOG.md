@@ -6,11 +6,27 @@ reproduces.
 
 ## Unreleased
 
-### Fixed
+### Fixes
 
 - Ways lying on the edge of a bounding box are included by bbox queries and
   keep their nodes in `out geom(s,w,n,e)`, as on Overpass API 0.7.62.4 and
   later. The segment test allows for coordinate rounding.
+- `replicate` counts each read of a diff as progress. Before, a daily diff
+  that took longer than 15 minutes to apply stopped the replication before
+  its commit, and each start applied the same diff again.
+
+## 0.3.7 (2026-12-13)
+
+### Faster
+
+- `around` queries over overlapping routes index shared members once.
+  With large route sets, the engine loads the coordinates of short member
+  ways when a candidate comes near. A planet replay of bus routes in
+  Zürich went from 1.42 s to 0.82 s with the data in memory and returned
+  the same answer.
+- Historical queries skip decoding the final geometry of archive records
+  whose last state had ended by the requested date. The decoder also
+  passes tags directly to the selected states.
 
 ## 0.3.6 (2026-12-10)
 
